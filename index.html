@@ -26,7 +26,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--ink);font-family:var(--ui);padding:clamp(20px,4vw,48px)}
-main{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,6vw,72px)}
+main{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,6vw,72px)}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ink)}
 .name{font-weight:600;font-size:1rem}
 nav{display:flex;gap:20px;flex-wrap:wrap}
@@ -37,8 +37,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .hero-video{width:100%;aspect-ratio:16/9;background:var(--tile);color:var(--muted);display:flex;align-items:flex-end;padding:0;font-size:.85rem;overflow:hidden}
 .hero-video video{width:100%;height:100%;object-fit:cover;display:block}
 .hero-photo img{width:100%;height:auto;display:block}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px)}
+.photos{display:flex;flex-direction:column;gap:clamp(8px,1.2vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.2vw,16px)}
 .tile{background:var(--tile);aspect-ratio:4/5;display:flex;align-items:flex-end;padding:0;color:var(--muted);font-size:.85rem;overflow:hidden}
+.tile.tall{aspect-ratio:9/16}
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
 .wide{grid-column:span 2;aspect-ratio:8/5}
 .tall{grid-row:span 2;aspect-ratio:auto}
@@ -46,7 +48,16 @@ footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
 .fonts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .fonts button{font:inherit;color:var(--muted);background:none;border:1px solid var(--muted);border-radius:999px;padding:3px 12px;cursor:pointer}
 .fonts button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
-@media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.hero-video{aspect-ratio:4/3}}
+.mail-foot{display:none}
+footer a{font-size:inherit}
+@media (max-width:720px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  header{flex-wrap:nowrap}
+  nav{gap:14px;flex-wrap:nowrap}
+  nav a,.name{font-size:.9rem}
+  .mail-nav{display:none}
+  .mail-foot{display:inline}
+}
 @media (prefers-reduced-motion:reduce){a{transition:none}}
 </style>
 </head>
@@ -58,18 +69,26 @@ footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
       <a href="work.html">Work</a>
       <a href="https://substack.com/@jgirma" target="_blank" rel="noopener">Substack</a>
       <a href="https://www.instagram.com/jg.rma/" target="_blank" rel="noopener">Instagram</a>
-      <a href="mailto:hello@yourdomain.com">Email</a>
+      <a class="mail-nav" href="mailto:hello@yourdomain.com">Email</a>
     </nav>
   </header>
 
   <p class="copy">Jonathan Girma is an Ethiopian-Canadian designer, engineer, writer and artist living in New York City.</p>
 
-  <div class="hero-photo"><img src="assets/hero-poster.jpg" alt="Describe this photo"></div>
+  <div class="photos">
+  <div class="hero-photo"><img src="assets/hero-poster.jpg" alt="Close-up portrait of Jonathan Girma"></div>
+  <section class="grid" aria-label="Selected work">
+    <div class="tile first"><img src="assets/photo-1.jpg" alt="Jonathan reading from a journal" loading="lazy"></div>
+    <div class="tile"><img src="assets/photo-2.jpg" alt="Jonathan with his eyes closed" loading="lazy"></div>
+    <div class="tile tall"><img src="assets/photo-3.jpg" alt="Jonathan during a spoken word performance" loading="lazy"></div>
+  </section>
+  </div>
 
   
 
   <footer>
     <span>© 2026 GIRMA</span>
+    <a class="mail-foot" href="mailto:hello@yourdomain.com">Email</a>
   </footer>
 </main>
 </body>

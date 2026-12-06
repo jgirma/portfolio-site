@@ -1,13 +1,9 @@
-Drop your files in this folder with these exact names:
+Files for this folder:
 
-hero.mp4          big video at the top (short, silent loop, ideally 5-10 MB, 16:9)
-hero-poster.jpg   still frame shown while the video loads and on phones that block autoplay
+hero-poster.jpg   full-width photo at the top of the home page (natural proportions, no cropping)
+photo-1.jpg       left half, portrait (4:5)
+photo-2.jpg       right half, portrait (4:5)
+photo-3.jpg       left half of the last row, tall vertical (9:16)
 
-photo-1.jpg       wide tile (landscape, about 8:5)
-photo-2.jpg       portrait tile (about 4:5)
-photo-3.jpg       portrait tile (about 4:5)
-photo-4.jpg       portrait tile (about 4:5)
-photo-5.jpg       portrait tile (about 4:5)
-
-Photos: about 2000px on the long edge, JPG, under 500 KB each if you can.
-Photos and the poster will be cropped to fill their tile, so keep the subject near the center.
+About 2000px on the long edge, JPG, ideally under 500 KB each.
+Tiles are cropped to fit, so keep the subject near the center.

@@ -18,7 +18,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--ink);font-family:var(--ui);padding:clamp(20px,4vw,48px)}
-main{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,6vw,72px)}
+main{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,6vw,72px)}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ink)}
 .name{font-weight:500;font-size:1rem}
 nav{display:flex;gap:20px;flex-wrap:wrap}
@@ -26,26 +26,45 @@ a{color:var(--ink);text-decoration:none;font-size:1rem;background:linear-gradien
 a:hover,a:focus-visible,a[aria-current]{background-size:100% 1px}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-.timeline{--yr:60px;--ax:3.25rem;--lane:24px;--lbl:calc(var(--ax) + 4*var(--lane) + 12px);padding-top:.75rem}
-.chart{position:relative;height:calc(12*var(--yr))}
-.tick{position:absolute;left:0;top:calc(var(--s)*var(--yr));transform:translateY(-50%);font-size:.8rem;line-height:1;color:var(--muted)}
-.lane{position:absolute;left:calc(var(--ax) + var(--l)*var(--lane));top:calc(var(--s)*var(--yr));height:calc((var(--e) - var(--s))*var(--yr));width:1px;background:var(--ink)}
-.lane::before{content:"";position:absolute;top:0;left:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
-.lane.ended::after{content:"";position:absolute;bottom:0;left:-4px;width:9px;height:1px;background:var(--ink)}
-.merge{position:absolute;top:calc(12*var(--yr));left:var(--ax);width:calc(3*var(--lane) + 1px);height:1px;background:var(--ink)}
-.nowdot{position:absolute;top:calc(12*var(--yr));left:calc(var(--ax) - 4px);width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);background:var(--bg);transform:translateY(-50%)}
-.lbl{position:absolute;left:var(--lbl);right:0;top:calc(var(--s)*var(--yr));transform:translateY(-50%);line-height:1.35;font-size:1rem}
-.lbl span{color:var(--muted);font-size:.95rem;margin-left:10px;white-space:nowrap}
-.lbl small{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
-.now{margin-left:var(--lbl);margin-top:calc(-.7rem);max-width:640px}
-.now h2{font-weight:500;font-size:1rem;line-height:1.35}
+.timeline{--yr:60px;--cut:3.5;--ax:3.25rem;--lane:24px;--lbl:calc(var(--ax) + 4*var(--lane) + 12px);padding-bottom:1rem}
+
+/* NOW (top) */
+.now{position:relative;padding-left:var(--lbl);padding-bottom:36px;max-width:calc(var(--lbl) + 640px)}
+.now .nl{position:absolute;top:13px;bottom:0;width:1px;background:var(--ink)}
+.now .nl0{left:var(--ax)}
+.now .nl3{left:calc(var(--ax) + 3*var(--lane))}
+.now .merge{position:absolute;top:13px;left:var(--ax);width:calc(3*var(--lane) + 1px);height:1px;background:var(--ink)}
+.now .nowdot{position:absolute;top:8px;left:calc(var(--ax) - 4px);width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);background:var(--bg)}
+.now h2{font-weight:500;font-size:1.2rem;line-height:1.35}
 .now h2 span{color:var(--muted);font-weight:400;font-size:.95rem;margin-left:10px}
 .groups{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 .group h3{font-weight:500;font-size:.95rem;line-height:1.5}
 .group p{color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:2px}
 .group p a{color:var(--ink);font-size:inherit;background-size:100% 1px}
 .group p a:hover{color:var(--muted)}
-@media (max-width:720px){.timeline{--yr:64px;--ax:2.9rem;--lane:18px}}
+
+/* HISTORY (below, newest at top) */
+.chart{position:relative;height:calc((12 - var(--cut))*var(--yr))}
+.tick{position:absolute;left:0;top:calc((12 - var(--s) - var(--cut))*var(--yr));transform:translateY(-50%);font-size:.8rem;line-height:1;color:var(--muted)}
+.lane{position:absolute;left:calc(var(--ax) + var(--l)*var(--lane));top:max(0px,calc((12 - var(--e) - var(--cut))*var(--yr)));bottom:calc(var(--s)*var(--yr));width:1px;background:var(--ink)}
+.lane::before{content:"";position:absolute;bottom:0;left:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translateY(50%)}
+.lane.ended::after{content:"";position:absolute;top:0;left:-4px;width:9px;height:1px;background:var(--ink)}
+.lbl{position:absolute;left:var(--lbl);right:0;top:calc((12 - var(--s) - var(--cut))*var(--yr));transform:translateY(-50%);line-height:1.35;font-size:1rem}
+.lbl span{color:var(--muted);font-size:.95rem;margin-left:10px;white-space:nowrap}
+.lbl small{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+
+footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:.9rem}
+footer a{font-size:inherit}
+.mail-foot{display:none}
+
+@media (max-width:720px){
+  .timeline{--yr:64px;--ax:2.9rem;--lane:18px}
+  header{flex-wrap:nowrap}
+  nav{gap:14px;flex-wrap:nowrap}
+  nav a,.name{font-size:.9rem}
+  .mail-nav{display:none}
+  .mail-foot{display:inline}
+}
 @media (prefers-reduced-motion:reduce){a{transition:none}}
 </style>
 </head>
@@ -57,35 +76,39 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
       <a href="work.html" aria-current="page">Work</a>
       <a href="https://substack.com/@jgirma" target="_blank" rel="noopener">Substack</a>
       <a href="https://www.instagram.com/jg.rma/" target="_blank" rel="noopener">Instagram</a>
-      <a href="mailto:hello@yourdomain.com">Email</a>
+      <a class="mail-nav" href="mailto:hello@yourdomain.com">Email</a>
     </nav>
   </header>
 
   <div class="timeline">
-    <div class="chart" role="img" aria-label="Timeline: writing 2014 to now, electrical engineering and Golden Bears football at University of Alberta 2015 to 2020, LessThan3Inc 2021, Audible 2021 to now">
-      <span class="tick" style="--s:0">2014</span><span class="tick" style="--s:1">2015</span><span class="tick" style="--s:2">2016</span><span class="tick" style="--s:3">2017</span><span class="tick" style="--s:4">2018</span><span class="tick" style="--s:5">2019</span><span class="tick" style="--s:6">2020</span><span class="tick" style="--s:7">2021</span><span class="tick" style="--s:8">2022</span><span class="tick" style="--s:9">2023</span><span class="tick" style="--s:10">2024</span><span class="tick" style="--s:11">2025</span><span class="tick" style="--s:12">2026</span>
-
-      <div class="lane" style="--l:0;--s:0;--e:12"></div>
-      <div class="lane ended" style="--l:1;--s:1;--e:6.5"></div>
-      <div class="lane ended" style="--l:2;--s:7;--e:7.5"></div>
-      <div class="lane" style="--l:3;--s:7.5;--e:12"></div>
-      <div class="merge"></div>
-      <div class="nowdot"></div>
-
-      <div class="lbl" style="--s:0">Writing<span>2014–now</span></div>
-      <div class="lbl" style="--s:1">University of Alberta<span>2015–2020</span><small>Electrical Engineering &amp; Golden Bears Football</small></div>
-      <div class="lbl" style="--s:7">LessThan3Inc<span>2021</span></div>
-      <div class="lbl" style="--s:7.5">Audible<span>2021–now</span></div>
-    </div>
-
     <div class="now">
-      <h2>Now: a bit of everything<span>2026</span></h2>
+      <i class="nl nl0" aria-hidden="true"></i><i class="nl nl3" aria-hidden="true"></i><i class="merge" aria-hidden="true"></i><i class="nowdot" aria-hidden="true"></i>
+      <h2>A bit of everything<span>2026</span></h2>
       <div class="groups">
         <div class="group"><h3>Work</h3><p>Front-end engineering at Audible: design and engineering of interfaces that drastically speed up how quickly new audiobooks get published.</p></div>
         <div class="group"><h3>Art</h3><p>Always writing poetry. Read some on <a href="https://substack.com/@jgirma" target="_blank" rel="noopener">Substack</a>, or hear pieces at spoken word events, shows, and conferences, including <a href="https://www.thepsalmists.org/" target="_blank" rel="noopener">Psalmists</a> pop-ups, <a href="https://church.nyc/creative" target="_blank" rel="noopener">Creative.nyc</a>, and <a href="https://renaissancemovement.org/" target="_blank" rel="noopener">Renaissance</a>.</p></div>
       </div>
     </div>
+
+    <div class="chart" role="img" aria-label="Timeline, most recent first: Audible 2021 to now, LessThan3Inc 2021, electrical engineering and Golden Bears football at University of Alberta 2015 to 2020, writing 2014 to now">
+      <span class="tick" style="--s:8">2022</span><span class="tick" style="--s:7">2021</span><span class="tick" style="--s:6">2020</span><span class="tick" style="--s:5">2019</span><span class="tick" style="--s:4">2018</span><span class="tick" style="--s:3">2017</span><span class="tick" style="--s:2">2016</span><span class="tick" style="--s:1">2015</span><span class="tick" style="--s:0">2014</span>
+
+      <div class="lane" style="--l:0;--s:0;--e:12"></div>
+      <div class="lane ended" style="--l:1;--s:1;--e:6.5"></div>
+      <div class="lane ended" style="--l:2;--s:7;--e:7.5"></div>
+      <div class="lane" style="--l:3;--s:7.5;--e:12"></div>
+
+      <div class="lbl" style="--s:7.5">Audible<span>2021–now</span></div>
+      <div class="lbl" style="--s:7">LessThan3Inc<span>2021</span></div>
+      <div class="lbl" style="--s:1">University of Alberta<span>2015–2020</span><small>Electrical Engineering &amp; Golden Bears Football</small></div>
+      <div class="lbl" style="--s:0">Writing<span>2014–now</span></div>
+    </div>
   </div>
+
+  <footer>
+    <span>© 2026 GIRMA</span>
+    <a class="mail-foot" href="mailto:hello@yourdomain.com">Email</a>
+  </footer>
 </main>
 </body>
 </html>
