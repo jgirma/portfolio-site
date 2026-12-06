@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-font="mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GIRMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff; --ink:#000; --muted:#777; --tile:#ececec;
+  --ui:"Inter Tight",system-ui,sans-serif;
+  --copy:"Inter Tight",system-ui,sans-serif;
+  --copy-size:clamp(1.2rem,2.4vw,1.75rem);
+  --copy-lh:1.28; --copy-track:-.035em; --copy-weight:400;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+:root[data-font="serif"]{--ui:"Newsreader",Georgia,serif;--copy:"Newsreader",Georgia,serif;--copy-size:clamp(1.3rem,2.6vw,1.9rem);--copy-lh:1.3;--copy-track:-.02em}
+:root[data-font="mono"]{--ui:"DM Mono",ui-monospace,monospace;--copy:"DM Mono",ui-monospace,monospace;--copy-size:clamp(1rem,1.8vw,1.3rem);--copy-lh:1.5;--copy-track:-.04em}
+:root[data-font="editorial"]{--ui:"Inter Tight",system-ui,sans-serif;--copy:"Instrument Serif",Georgia,serif;--copy-size:clamp(1.5rem,3.2vw,2.3rem);--copy-lh:1.2;--copy-track:-.015em}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);padding:clamp(20px,4vw,48px)}
+main{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(32px,6vw,72px)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.name{font-weight:600;font-size:1rem}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+a{color:var(--ink);text-decoration:none;font-size:1rem;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}
+a:hover,a:focus-visible{background-size:100% 1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.copy{font-family:var(--copy);font-weight:var(--copy-weight);font-size:var(--copy-size);line-height:var(--copy-lh);letter-spacing:var(--copy-track);max-width:none;text-wrap:pretty}
+.hero-video{width:100%;aspect-ratio:16/9;background:var(--tile);color:var(--muted);display:flex;align-items:flex-end;padding:0;font-size:.85rem;overflow:hidden}
+.hero-video video{width:100%;height:100%;object-fit:cover;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px)}
+.tile{background:var(--tile);aspect-ratio:4/5;display:flex;align-items:flex-end;padding:0;color:var(--muted);font-size:.85rem;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.wide{grid-column:span 2;aspect-ratio:8/5}
+.tall{grid-row:span 2;aspect-ratio:auto}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.fonts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fonts button{font:inherit;color:var(--muted);background:none;border:1px solid var(--muted);border-radius:999px;padding:3px 12px;cursor:pointer}
+.fonts button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.hero-video{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){a{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="name">GIRMA</span>
+    <nav aria-label="Links">
+      <a href="work.html">Work</a>
+      <a href="https://substack.com/@jgirma" target="_blank" rel="noopener">Substack</a>
+      <a href="https://www.instagram.com/jg.rma/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:hello@yourdomain.com">Email</a>
+    </nav>
+  </header>
+
+  <p class="copy">Jonathan Girma is an Ethiopian-Canadian designer, engineer, writer and artist living in New York City.</p>
+
+  <div class="hero-video"><video src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Highlights from my work"></video></div>
+
+  <section class="grid" aria-label="Selected work">
+    <div class="tile wide"><img src="assets/photo-1.jpg" alt="Photo 1: describe this image" loading="lazy"></div>
+    <div class="tile"><img src="assets/photo-2.jpg" alt="Photo 2: describe this image" loading="lazy"></div>
+    <div class="tile"><img src="assets/photo-3.jpg" alt="Photo 3: describe this image" loading="lazy"></div>
+    <div class="tile"><img src="assets/photo-4.jpg" alt="Photo 4: describe this image" loading="lazy"></div>
+    <div class="tile"><img src="assets/photo-5.jpg" alt="Photo 5: describe this image" loading="lazy"></div>
+  </section>
+
+  <footer>
+    <span>© 2026 GIRMA</span>
+  </footer>
+</main>
+</body>
+</html>
