@@ -36,17 +36,16 @@ a{color:inherit}
 /* stage */
 .stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;place-items:center;min-height:0;padding:1rem 1.25rem .25rem;perspective:1600px}
 .holder{position:relative;height:100%;max-height:34rem;aspect-ratio:5/7;max-width:100%;perspective:1600px}
-.frame{position:absolute;inset:0;transform-style:preserve-3d;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.frame{position:absolute;inset:0;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .ground{position:absolute;left:8%;right:8%;bottom:-1.1rem;height:1.6rem;background:radial-gradient(ellipse at center,rgba(0,0,0,.95),transparent 70%);filter:blur(6px);pointer-events:none}
 .tilt{height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
-.card{--d:5px;position:relative;height:100%;transform-style:preserve-3d;transform:rotateY(var(--a,0deg));transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.card{--d:5px;position:relative;height:100%;transform-style:preserve-3d;will-change:transform}
 
 /* faces never take touches themselves; the flat .frame does */
 .face{position:absolute;inset:0;pointer-events:none;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:10px;overflow:hidden;
   background:var(--cover);color:var(--ink);display:flex;flex-direction:column;}
 .face button{pointer-events:auto}
-.face{transition:visibility 0s linear .4s}
-.face[inert]{visibility:hidden}
+.face.gone{visibility:hidden}
 
 /* card edges: a real slab, so the sides show when it tilts and turns */
 .edge{position:absolute;background:#c6c2b7;pointer-events:none}
@@ -70,7 +69,7 @@ a{color:inherit}
 .plate span{display:block;margin-top:.15rem;font-size:.74rem;font-weight:600}
 
 /* back: the stats */
-.back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));font-size:clamp(.66rem,1.8dvh,.82rem);line-height:1.3}
+.back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));font-size:clamp(.74rem,2.1dvh,.92rem);line-height:1.3}
 .band{display:flex;justify-content:space-between;align-items:center;gap:.75rem;background:var(--accent);border-bottom:2px solid var(--ink);padding:0 .5rem 0 .8rem;min-height:2.75rem}
 .band strong{font-weight:700;font-stretch:115%;font-size:1.05rem;letter-spacing:-.02em}
 .flip{font:inherit;font-weight:700;background:none;border:0;color:inherit;min-height:44px;padding:0 .4rem;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
@@ -83,6 +82,15 @@ th{font-weight:600}
 thead th{background:rgba(0,0,0,.09)}
 tbody th{width:28%}
 .todo{color:#6a6860}
+
+.cap{margin:0 0 .35rem;font-weight:700;font-stretch:112%;font-size:1em}
+.bio{margin:0;font-size:1.06em;line-height:1.4}
+.work{margin:0}
+.work>div{display:grid;grid-template-columns:30% minmax(0,1fr);gap:.6rem;padding:.4rem 0;border-bottom:1px solid rgba(0,0,0,.28)}
+.work>div:first-child{border-top:1px solid rgba(0,0,0,.28)}
+.work dt{font-weight:600}
+.work dd{margin:0}
+.work dd span{display:block}
 
 /* actions below the card */
 .actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem .75rem;padding:.25rem 1.25rem 1.25rem}
@@ -112,41 +120,21 @@ tbody th{width:28%}
             
           </div>
         </div>
-        <div class="face back" id="back" inert>
+        <div class="face back gone" id="back" inert>
           <div class="band"><strong>Jonathan Girma</strong></div>
           <div class="stats">
-            <table>
-              <caption>Info</caption>
-              <tbody>
-                <tr><th scope="row">Lives</th><td>New York, NY</td></tr>
-                <tr><th scope="row">Heritage</th><td>Ethiopian-Canadian</td></tr>
-                <tr><th scope="row">Role</th><td>Designer, engineer, writer, artist</td></tr>
-              </tbody>
-            </table>
-            <table>
-              <caption>School</caption>
-              
-              <tbody>
-                <tr><td rowspan="2">2015–2020</td><td rowspan="2">University of Alberta</td><td>BSc Electrical Engineering</td></tr>
-                <tr><td>Golden Bears Football</td></tr>
-              </tbody>
-            </table>
-            <table>
-              <caption>Work</caption>
-              <tbody>
-                <tr><th scope="rowgroup" rowspan="3">Audible</th><td>Senior Frontend Engineer</td></tr>
-                <tr><td>Designing and developing</td></tr>
-                <tr><td>Audiobook handling cut from 10 days to 3</td></tr>
-              </tbody>
-              <tbody>
-                <tr><th scope="rowgroup" rowspan="6">Poetry / Writing</th><td>Substack</td></tr>
-                <tr><td>How to Lent (forthcoming)</td></tr>
-                <tr><td>The Psalmists</td></tr>
-                <tr><td>Renaissance</td></tr>
-                <tr><td>creative.nyc</td></tr>
-                <tr><td>The New Humanity</td></tr>
-              </tbody>
-            </table>
+            <section>
+              <h3 class="cap">Info</h3>
+              <p class="bio">Jonathan Girma is an Ethiopian-Canadian designer, engineer, and artist. He studied Electrical Engineering at the University of Alberta while playing Golden Bears Football, and now lives in New York City, designing and developing web apps for Audible.</p>
+            </section>
+            <section>
+              <h3 class="cap">Work</h3>
+              <dl class="work">
+                <div><dt>Audible</dt><dd><span>Sole frontend engineer for the org</span><span>Owning the work end to end, from operator research to production</span></dd></div>
+                <div><dt>How to Lent (forthcoming)</dt><dd>Contributing writer. A 40-day Lent devotional by forty young writers.</dd></div>
+                <div><dt>Appearances</dt><dd><span>The Psalmists</span><span>Renaissance</span><span>creative.nyc</span><span>The New Humanity</span></dd></div>
+              </dl>
+            </section>
           </div>
         </div>
       </div>
@@ -169,42 +157,76 @@ tbody th{width:28%}
   var frame=document.getElementById('frame'),card=document.getElementById('card'),tilt=document.getElementById('tilt'),
       front=document.getElementById('front'),back=document.getElementById('back'),
       reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
-      flipped=false,down=false,moved=false,x0=0,live=0;
-  function set(v){
-    flipped=v;
-    card.style.transition='';
-    card.style.setProperty('--a',(v?180:0)+'deg');
-    front.inert=v;back.inert=!v;
+      ang=0,vel=0,target=0,tx=0,tiltX=0,down=false,moved=false,x0=0,y0=0,a0=0,samples=[],raf=0,last=0;
+
+  function facingBack(t){return Math.abs(Math.round(t/180))%2===1}
+  function render(){card.style.transform='rotateX('+tiltX.toFixed(2)+'deg) rotateY('+ang.toFixed(2)+'deg)'}
+  function setInert(){var b=facingBack(target);front.inert=b;back.inert=!b}
+  function finish(){var b=facingBack(target);front.classList.toggle('gone',b);back.classList.toggle('gone',!b)}
+  function wake(){
+    front.classList.remove('gone');back.classList.remove('gone');
+    if(!raf){last=performance.now();raf=requestAnimationFrame(step)}
   }
-  // The whole flat card rectangle is the touch target: drag to flip, or tap.
+  // a lightly bouncy spring pulls the card to its resting side, carrying any momentum from a throw
+  function step(now){
+    if(down){raf=0;return}
+    var dt=Math.min(32,now-last);last=now;
+    vel+=((target-ang)*0.000045-vel*0.011)*dt;
+    ang+=vel*dt;
+    tiltX+=(tx-tiltX)*Math.min(1,dt*0.012);
+    if(Math.abs(target-ang)<0.05&&Math.abs(vel)<0.0004&&Math.abs(tiltX-tx)<0.05){
+      ang=target;vel=0;tiltX=tx;render();raf=0;finish();return;
+    }
+    render();raf=requestAnimationFrame(step);
+  }
+  function flipTo(t){
+    target=t;tx=0;setInert();
+    if(reduce){ang=t;vel=0;tiltX=0;render();finish();return}
+    wake();
+  }
+
+  // Drag the card either way and let go: it spins on with your momentum and lands on a side.
   frame.addEventListener('pointerdown',function(e){
     if(e.target.closest('button'))return;
-    down=true;moved=false;x0=e.clientX;live=flipped?180:0;
+    down=true;moved=false;x0=e.clientX;y0=e.clientY;a0=ang;vel=0;samples=[[e.timeStamp,ang]];
+    front.classList.remove('gone');back.classList.remove('gone');
     frame.setPointerCapture(e.pointerId);
   });
   frame.addEventListener('pointermove',function(e){
     if(!down)return;
-    var dx=e.clientX-x0;
-    if(!moved&&Math.abs(dx)<6)return;
+    var dx=e.clientX-x0,dy=e.clientY-y0;
+    if(!moved&&Math.abs(dx)<6&&Math.abs(dy)<6)return;
     moved=true;
-    live=Math.max(-12,Math.min(192,(flipped?180:0)-dx*.6));
-    card.style.transition='none';
-    card.style.setProperty('--a',live+'deg');
+    ang=a0-dx*.6;
+    tiltX=Math.max(-14,Math.min(14,dy*.12));
+    samples.push([e.timeStamp,ang]);if(samples.length>6)samples.shift();
+    render();
   });
   function end(cancel){
     if(!down)return;down=false;
-    if(moved)set(live>90);else if(!cancel)set(!flipped);
+    if(!moved){
+      if(cancel)wake();else flipTo(target+180);
+      return;
+    }
+    var n=samples.length,v=0;
+    if(n>1){var dt=samples[n-1][0]-samples[0][0];if(dt>0&&dt<200)v=(samples[n-1][1]-samples[0][1])/dt}
+    vel=v;
+    var proj=Math.max(ang-540,Math.min(ang+540,ang+v*160));
+    target=Math.round(proj/180)*180;tx=0;setInert();
+    if(reduce){ang=target;vel=0;tiltX=0;render();finish();return}
+    wake();
   }
   frame.addEventListener('pointerup',function(){end(false)});
   frame.addEventListener('pointercancel',function(){end(true)});
-  front.addEventListener('keydown',function(e){
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();set(true)}
-  });
-  document.getElementById('cue').addEventListener('click',function(){set(!flipped)});
+
+  // The "Press to flip" button always turns it one way; arrow keys go either way.
+  document.getElementById('cue').addEventListener('click',function(){flipTo(target+180)});
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape')set(false);
-    else if(e.key==='ArrowLeft'||e.key==='ArrowRight')set(!flipped);
+    if(e.key==='ArrowRight')flipTo(target+180);
+    else if(e.key==='ArrowLeft')flipTo(target-180);
+    else if(e.key==='Escape'&&facingBack(target))flipTo(target+180);
   });
+
   if(!reduce){
     var holder=document.querySelector('.holder');
     window.addEventListener('pointermove',function(e){
