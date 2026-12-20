@@ -101,6 +101,8 @@ tbody th{width:28%}
 .mail{display:inline-flex;align-items:center;min-height:48px;min-width:48px;padding:0;font-weight:400;font-size:.9rem;text-underline-offset:.25em}
 
 @media (max-width:420px){.btn{padding:0 1rem}}
+.bio .short{display:none}
+@media (max-width:600px),(max-height:620px){.bio .more{display:none}.bio .short{display:inline}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -125,7 +127,7 @@ tbody th{width:28%}
           <div class="stats">
             <section>
               <h3 class="cap">Info</h3>
-              <p class="bio">Jonathan Girma is an Ethiopian-Canadian designer, engineer, and artist. He studied Electrical Engineering at the University of Alberta while playing Golden Bears Football, and now lives in New York City, designing and developing web apps for Audible.</p>
+              <p class="bio">Jonathan Girma is an Ethiopian-Canadian designer, engineer, and artist.<span class="short"> Based in New York City.</span><span class="more"> He studied Electrical Engineering at the University of Alberta while playing Golden Bears Football, and now lives in New York City, designing and developing web apps for Audible.</span></p>
             </section>
             <section>
               <h3 class="cap">Work</h3>
